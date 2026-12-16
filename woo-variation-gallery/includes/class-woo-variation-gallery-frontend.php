@@ -440,7 +440,6 @@ if (!class_exists('Woo_Variation_Gallery_Frontend')):
                 return $options;
             }
 
-
             // Set default variation.
             $default_attributes = $this->get_product_default_attributes($product_id);
 
@@ -970,7 +969,11 @@ if (!class_exists('Woo_Variation_Gallery_Frontend')):
                 wp_send_json(false);
             }
 
-            $product_id = absint($_POST['product_id']);
+            $product_id = absint(wp_unslash($_POST['product_id']));
+
+            if (!$this->can_view_product($product_id)) {
+                wp_send_json(false);
+            }
 
             $images = $this->get_default_gallery_images($product_id);
 
@@ -986,7 +989,11 @@ if (!class_exists('Woo_Variation_Gallery_Frontend')):
                 wp_send_json(false);
             }
 
-            $product_id = absint($_POST['product_id']);
+            $product_id = absint(wp_unslash($_POST['product_id']));
+
+            if (!$this->can_view_product($product_id)) {
+                wp_send_json(false);
+            }
 
             $images = $this->get_variation_gallery_images($product_id);
 
@@ -1071,6 +1078,19 @@ if (!class_exists('Woo_Variation_Gallery_Frontend')):
             }
 
             return apply_filters('woo_variation_gallery_gallery_template_part_override_location', $template, $slug, $old_template);
+        }
+
+        public function can_view_product($product): bool
+        {
+            if (!$product instanceof \WC_Product) {
+                return false;
+            }
+            $id = $product->get_id();
+            if ('publish' !== $product->get_status() && !current_user_can('read_product', $id)) {
+                return false;
+            }
+
+            return !post_password_required($id);
         }
     }
 endif;

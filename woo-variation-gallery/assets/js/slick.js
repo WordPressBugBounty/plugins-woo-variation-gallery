@@ -2,7 +2,7 @@
  * Variation Gallery for WooCommerce
  *
  * Author: Emran Ahmed ( emran.bd.08@gmail.com )
- * Date: 10/26/2026, 8:34:52 PM
+ * Date: 12/16/2026, 6:23:19 PM
  * Released under the GPLv3 license.
  */
 /******/ (function() { // webpackBootstrap

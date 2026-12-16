@@ -2,11 +2,11 @@
 Contributors: EmranAhmed, getwooplugins, storepress
 Tags: variation image gallery, additional variation image gallery, product variation image gallery, extra product variation image, woocommerce variation images gallery
 Requires PHP: 7.4
-Stable tag: 1.4.3
-Requires at least: 6.4
-Tested up to: 7.1
+Stable tag: 1.4.4
+Requires at least: 6.9
+Tested up to: 7.2
 WC requires at least: 5.8
-WC tested up to: 11.2
+WC tested up to: 11.3
 License: GPL-2.0-or-later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -376,6 +376,14 @@ After a successful migration, WooCommerce's built-in Variation Gallery will mana
 4. Adding images to a variation's gallery.
 
 == Changelog ==
+
+= 1.4.4 - 16-12-2026 =
+
+* Add: WP 7.2+ compatibility.
+* Add: WC 11.3+ compatibility.
+* Update: Requires WordPress 6.9 or higher.
+* Update: Deactivation feedback is sent in the background so deactivation is no longer delayed.
+* Security: Improved permission checks on the gallery image AJAX requests.
 
 = 1.4.3 - 26-10-2026 =
 

@@ -4,13 +4,13 @@
  * Plugin URI: https://wordpress.org/plugins/woo-variation-gallery/
  * Description: Allows inserting multiple images for per variation to let visitors see a different images when WooCommerce product variations are switched.
  * Author: Emran Ahmed
- * Version: 1.4.3
+ * Version: 1.4.4
  * Domain Path: /languages
  * Requires PHP: 7.4
- * Requires at least: 6.4
- * Tested up to: 7.1
+ * Requires at least: 6.9
+ * Tested up to: 7.2
  * WC requires at least: 5.8
- * WC tested up to: 11.2
+ * WC tested up to: 11.3
  * Requires Plugins: woocommerce
  * Text Domain: woo-variation-gallery
  * Author URI: https://getwooplugins.com/
@@ -18,14 +18,14 @@
 
 defined( 'ABSPATH' ) or die( 'Keep Silent' );
 
-use \Automattic\WooCommerce\Utilities\FeaturesUtil;
+use Automattic\WooCommerce\Utilities\FeaturesUtil;
 
 if ( ! defined( 'WOO_VARIATION_GALLERY_PLUGIN_FILE' ) ) {
 	define( 'WOO_VARIATION_GALLERY_PLUGIN_FILE', __FILE__ );
 }
 
 if ( ! defined( 'WOO_VARIATION_GALLERY_PLUGIN_VERSION' ) ) {
-	define( 'WOO_VARIATION_GALLERY_PLUGIN_VERSION', '1.4.3' );
+	define( 'WOO_VARIATION_GALLERY_PLUGIN_VERSION', '1.4.4' );
 }
 
 if ( ! defined( 'WOO_VARIATION_GALLERY_MINIMUM_COMPATIBLE_PRO_PLUGIN_VERSION' ) ) {
